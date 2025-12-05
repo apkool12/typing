@@ -1,0 +1,275 @@
+.typing-game-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: "Pretendard", sans-serif;
+  position: relative;
+}
+
+.back-to-main-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  color: #616161;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: "Pretendard", sans-serif;
+  transition: all 0.2s;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.back-to-main-button:hover {
+  background: #f5f5f5;
+  transform: translateX(-2px);
+  color: #1976d2;
+  border-color: #1976d2;
+}
+
+.game-window {
+  width: 100%;
+  max-width: 800px;
+  background: linear-gradient(#611004 0%, #852b10 30%);
+  border: 6px solid #ebcd5e;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* 나무 질감 효과 */
+.game-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+/* 상단 안내 문구 */
+.instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #bc4a1f;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  /* 텍스트 보더 효과 */
+  -webkit-text-stroke: 0.2px #4a0e01;
+  text-shadow: -0.2px -0.2px 0 #4a0e01, 0.2px -0.2px 0 #4a0e01,
+    -0.2px 0.2px 0 #4a0e01, 0.2px 0.2px 0 #4a0e01, -0.4px -0.4px 0 #4a0e01,
+    0.4px -0.4px 0 #4a0e01, -0.4px 0.4px 0 #4a0e01, 0.4px 0.4px 0 #4a0e01;
+}
+
+.triangle {
+  font-size: 12px;
+  color: #bc4a1f;
+  /* 텍스트 보더 효과 */
+  -webkit-text-stroke: 0.5px #4a0e01;
+  text-shadow: -0.2px -0.2px 0 #4a0e01, 0.2px -0.2px 0 #4a0e01,
+    -0.2px 0.2px 0 #4a0e01, 0.2px 0.2px 0 #4a0e01;
+}
+
+.instruction-text {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 목표 문장 박스 */
+.target-box {
+  background: #661f07;
+  border: 2px solid #661f07;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.target-text {
+  color: #ffd700;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* 입력 박스 */
+.input-box {
+  background: #661f07;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+.input-field::placeholder {
+  color: #888;
+}
+
+.input-field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cursor {
+  color: #888;
+  font-size: 24px;
+  animation: blink 1s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 프로그레스바 */
+.progress-container {
+  width: 100%;
+  height: 40px;
+  background: #2a1a0a;
+  border: 2px solid #654321;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #4caf50;
+  transition: width 0.1s linear, background-color 0.3s;
+  border-radius: 2px;
+}
+
+.time-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  z-index: 2;
+}
+
+/* 게임 메시지 */
+.game-message {
+  text-align: center;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.message-text {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.game-over .message-text {
+  color: #ff4444;
+}
+
+.game-success .message-text {
+  color: #4caf50;
+}
+
+.score-text {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #ffd700;
+}
+
+.auto-next-text {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #aaa;
+  font-style: italic;
+}
+
+.start-button,
+.restart-button,
+.next-button {
+  background: #d4af37;
+  border: 2px solid #ffd700;
+  color: #000;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.start-button:hover,
+.restart-button:hover,
+.next-button:hover {
+  background: #ffd700;
+  transform: scale(1.05);
+}
+
+.start-button:active,
+.restart-button:active,
+.next-button:active {
+  transform: scale(0.95);
+}
